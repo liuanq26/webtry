@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>noise_check · 检查列表</title>
+<meta name="description" content="noise_check 检查项列表与逐张详情。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="step" data-pkg="noise">
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="dot"></span><b>MDC</b> CHECK DESK</a>
+  <nav class="site-nav">
+    <a data-nav="home" href="index.html">主页</a>
+    <a data-nav="onepass" href="onepass.html">一键检查</a>
+    <a data-nav="step" href="step.html">检查列表</a>
+  </nav>
+  <div class="topbar-actions">
+    <span class="badge" id="datasetBadge">演示数据</span>
+    <button class="icon-btn wide" id="printBtn">打印 / PDF</button>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section class="page-head step-page-head">
+    <p class="kicker">CHECK LIST · NOISE_CHECK</p>
+    <h1>noise_check</h1>
+    <p class="lede">噪声占有率检查项列表；点击任一项跳到逐张详情。</p>
+  </section>
+
+  <div class="workbench">
+    <aside class="panel">
+      <div class="panel-head"><h2>检查设置</h2><span>NOISE</span></div>
+
+      <div class="field">
+        <div class="field-label">数据区间</div>
+        <div class="range-row"><input type="number" id="startRun" min="1" step="1"><span class="dash">→</span><input type="number" id="endRun" min="1" step="1"></div>
+        <div class="range-row"><input type="text" id="startDate" inputmode="numeric"><span class="dash">↔</span><input type="text" id="endDate" inputmode="numeric"></div>
+        <div class="cp-hint">默认映射 run 94200 ↔ 260101，每天一个 run（之后可用 JSON 覆盖）</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">检查区间</div>
+        <div class="range-row"><input type="number" id="checkStartRun" min="1" step="1"><span class="dash">→</span><input type="number" id="checkEndRun" min="1" step="1"></div>
+        <div class="range-row"><input type="text" id="checkStartDate" inputmode="numeric"><span class="dash">↔</span><input type="text" id="checkEndDate" inputmode="numeric"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">算法</div>
+        <select id="algoSelect"><option value="mean_nsig">中心σ（Mean ± nσ）</option></select>
+        <div id="algoParams" class="params algo-params">
+          <div class="field"><label for="cfgM">m</label><input type="number" id="cfgM" min="1" step="1"></div>
+          <div class="field"><label for="cfgN">n</label><input type="number" id="cfgN" min="0.1" step="0.1"></div>
+          <div class="field"><label for="cfgMinRuns">min_runs</label><input type="number" id="cfgMinRuns" min="1" step="1"></div>
+          <div class="field"><label for="cfgBand">min_rel_band</label><input type="number" id="cfgBand" min="0" step="0.005"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">数据源</div>
+        <div class="source-row" id="sourceRow">
+          <button data-source="demo" class="on">内置演示</button>
+          <button data-source="files">导入 JSON</button>
+        </div>
+        <div class="loader-line">
+          <button id="loadDiskBtn">读取 data/</button>
+          <button id="pickFilesBtn">选择文件…</button>
+        </div>
+        <input type="file" id="fileInput" accept=".json,application/json" multiple class="hidden">
+        <div class="dataset-note" id="datasetNote">演示数据</div>
+      </div>
+
+      <button class="run-btn" id="runBtn">重新检查<small>RUN CHECK</small></button>
+      <a class="reset-btn" id="backOnepass" href="onepass.html">回到一键结论</a>
+
+      <div class="panel-foot">深链接：<code>noise.html?run=94208&amp;item=occ-tq</code></div>
+    </aside>
+
+    <section class="stage">
+      <div id="resultArea">
+        <div class="placeholder"><h3>正在准备 noise 检查列表…</h3><p>载入数据、拟合每个 run。</p></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <span>MDC CHECK DESK · noise_check</span>
+    <span>2 张卡片（4 个占有率）</span>
+  </footer>
+</main>
+
+<div class="canvas-tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/core.js"></script>
+<script src="assets/demo.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/shared.js"></script>
+<script src="assets/page-step.js"></script>
+</body>
+</html>
